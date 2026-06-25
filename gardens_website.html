@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gardens – Gardening Boxes & Advice</title>
+  <style>
+    /* ============================================================
+       RESET & ROOT TOKENS
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1e5c2a;
+      --green-mid:    #2e7d32;
+      --green-light:  #4caf50;
+      --green-pale:   #e8f5e9;
+      --red:          #c62828;
+      --red-hover:    #b71c1c;
+      --bg:           #f7f9f5;
+      --white:        #ffffff;
+      --text:         #1a1a1a;
+      --text-muted:   #555555;
+      --card-bg:      #f0f0f0;
+      --border:       #d4d4d4;
+      --nav-dark:     #1a1a0a;
+      --radius:       8px;
+      --shadow:       0 2px 12px rgba(0,0,0,.10);
+      --shadow-hover: 0 6px 24px rgba(0,0,0,.18);
+      --transition:   .25s ease;
+      --font-head:    'Georgia', serif;
+      --font-body:    'Segoe UI', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       SKIP LINK (ACCESSIBILITY)
+    ============================================================ */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 0;
+      background: var(--green-dark);
+      color: #fff;
+      padding: 10px 18px;
+      font-weight: 700;
+      z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ============================================================
+       HEADER / NAV
+    ============================================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 3px solid var(--green-light);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-box {
+      background: var(--green-mid);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 6px 18px;
+      border-radius: var(--radius);
+      border: 2px solid var(--green-dark);
+      line-height: 1;
+    }
+    .logo-tagline {
+      font-size: .78rem;
+      color: var(--text-muted);
+      max-width: 120px;
+      line-height: 1.25;
+    }
+
+    /* Desktop nav */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .main-nav a {
+      display: block;
+      padding: 8px 16px;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--text);
+      border-radius: 6px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .main-nav a:hover,
+    .main-nav a:focus {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      outline: 2px solid var(--green-light);
+      outline-offset: 2px;
+    }
+    .main-nav .separator {
+      color: var(--border);
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 0 2px;
+      pointer-events: none;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 6px;
+      aria-label: "Toggle navigation";
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--green-dark);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 8px 0 16px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul  { list-style: none; }
+    .mobile-nav a {
+      display: block;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      transition: background var(--transition);
+    }
+    .mobile-nav a:hover { background: var(--green-pale); color: var(--green-dark); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 24px 60px;
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      max-width: 580px;
+      margin: 0 auto 32px;
+      opacity: .92;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--white);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .hero-cta:hover, .hero-cta:focus {
+      background: var(--green-dark);
+      color: #fff;
+      transform: translateY(-2px);
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       SECTION COMMON
+    ============================================================ */
+    section { padding: 64px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    /* ============================================================
+       BOXES SECTION
+    ============================================================ */
+    #boxes { background: var(--white); }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .box-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .box-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: #c8dfc8;
+    }
+    .card-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #c8dfc8 0%, #a8c8a8 100%);
+    }
+
+    .card-body {
+      padding: 20px 20px 0;
+      flex: 1;
+    }
+    .card-badge {
+      display: inline-block;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: .88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .card-list {
+      list-style: none;
+      margin-bottom: 16px;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+    .card-list li {
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .card-list li::before {
+      content: "✓";
+      color: var(--green-mid);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-footer {
+      padding: 16px 20px 20px;
+    }
+    .btn-red {
+      display: block;
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: .95rem;
+      text-align: center;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 2px 8px rgba(198,40,40,.25);
+      letter-spacing: .3px;
+    }
+    .btn-red:hover, .btn-red:focus {
+      background: var(--red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(198,40,40,.4);
+      outline: 2px solid var(--red-hover);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       ACTIVITIES / ADVICE SECTION
+    ============================================================ */
+    #advice { background: var(--green-pale); }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .activity-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .activity-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .activity-icon { font-size: 2rem; margin-bottom: 12px; }
+    .activity-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; color: var(--green-dark); }
+    .activity-desc  { font-size: .87rem; color: var(--text-muted); }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info h3 { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 12px; }
+    .contact-info p  { color: var(--text-muted); font-size: .95rem; margin-bottom: 16px; }
+    .contact-detail  { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--text-muted); }
+    .contact-detail span:first-child { font-size: 1.2rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: .88rem; font-weight: 600; color: var(--text); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: .95rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(46,125,50,.15);
+      outline: none;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .btn-green {
+      background: var(--green-mid);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-green:hover, .btn-green:focus {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      outline: 2px solid var(--green-mid);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--green-mid);
+      color: #fff;
+      padding: 40px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .footer-col h4 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      opacity: .9;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,.8);
+      font-size: .88rem;
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: #fff; text-decoration: underline; }
+    .footer-email-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: .9rem;
+      opacity: .9;
+    }
+    .footer-email-row a { color: #fff; text-decoration: underline; }
+
+    /* Social icons */
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      font-size: 1.15rem;
+      border: 1.5px solid rgba(255,255,255,.3);
+      transition: background var(--transition), transform var(--transition);
+      text-decoration: none;
+    }
+    .social-icon:hover, .social-icon:focus {
+      background: rgba(255,255,255,.3);
+      transform: scale(1.1);
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    .social-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* Footer divider + bottom bar */
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.2);
+      margin-bottom: 20px;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: .82rem;
+      opacity: .75;
+    }
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 12px 48px rgba(0,0,0,.28);
+      animation: modalIn .25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(.94) translateY(12px); }
+      to   { opacity: 1; transform: scale(1)  translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--red); }
+    .modal-badge { margin-bottom: 8px; }
+    .modal h2 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 12px; }
+    .modal p  { color: var(--text-muted); font-size: .92rem; margin-bottom: 14px; }
+    .modal ul { list-style: none; margin-bottom: 20px; }
+    .modal ul li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+      display: flex;
+      gap: 8px;
+    }
+    .modal ul li::before { content: "✓"; color: var(--green-mid); font-weight: 700; }
+
+    /* ============================================================
+       TOAST
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--green-dark);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: .95rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+      z-index: 3000;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 960px) {
+      .boxes-grid       { grid-template-columns: repeat(2, 1fr); }
+      .activities-grid  { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid     { grid-template-columns: 1fr; }
+      .footer-top       { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .hamburger  { display: flex; }
+      nav.main-nav-wrap { display: none; }
+
+      .boxes-grid       { grid-template-columns: 1fr; }
+      .activities-grid  { grid-template-columns: 1fr; }
+      .footer-top       { grid-template-columns: 1fr; }
+      .footer-bottom    { flex-direction: column; text-align: center; }
+      .hero { padding: 56px 16px 44px; }
+    }
+
+    /* ============================================================
+       FOCUS VISIBLE (ACCESSIBILITY)
+    ============================================================ */
+    :focus-visible {
+      outline: 2px solid var(--green-mid);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip to content link for screen readers -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header role="banner">
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <a href="#home" class="logo" aria-label="Gardens – home">
+      <span class="logo-box">Gardens</span>
+      <span class="logo-tagline">Grow something beautiful</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="main-nav-wrap" aria-label="Main navigation">
+      <ul class="main-nav">
+        <li><a href="#home">Home</a></li>
+        <li><span class="separator" aria-hidden="true">|</span></li>
+        <li><a href="#boxes">Boxes</a></li>
+        <li><span class="separator" aria-hidden="true">|</span></li>
+        <li><a href="#advice">Advice</a></li>
+        <li><span class="separator" aria-hidden="true">|</span></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hamburger button (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="#home"    class="mobile-link">Home</a></li>
+      <li><a href="#boxes"   class="mobile-link">Boxes</a></li>
+      <li><a href="#advice"  class="mobile-link">Advice</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================================================
+     MAIN
+============================================================ -->
+<main id="main">
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">Your Garden Starts Here</h1>
+    <p>Curated gardening boxes delivered to your door — whether you're a first-time grower or a seasoned allotment keeper.</p>
+    <a href="#boxes" class="hero-cta">Explore Our Boxes</a>
+  </section>
+
+  <!-- BOXES -->
+  <section id="boxes" aria-labelledby="boxes-heading">
+    <div class="section-inner">
+      <p class="section-label">Our Products</p>
+      <h2 class="section-title" id="boxes-heading">Choose Your Box</h2>
+      <p class="section-intro">From wonky veg to wildflower gardens — there's a box for every kind of grower.</p>
+
+      <div class="boxes-grid">
+
+        <!-- Oddbox -->
+        <article class="box-card" aria-labelledby="card-oddbox">
+          <div class="card-image-placeholder" role="img" aria-label="Oddbox illustration">🥕</div>
+          <div class="card-body">
+            <span class="card-badge">Weekly</span>
+            <h3 class="card-title" id="card-oddbox">Oddbox</h3>
+            <p class="card-desc">Champion the wonky! Vegetables rejected by supermarkets, delivered weekly with zero waste in mind.</p>
+            <ul class="card-list">
+              <li>Wonky vegetables</li>
+              <li>Weekly deliveries</li>
+              <li>Vegetable seeds</li>
+              <li>Grower's blog access</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-red" onclick="openModal('oddbox')" aria-haspopup="dialog">View Details</button>
+          </div>
+        </article>
+
+        <!-- Flourish -->
+        <article class="box-card" aria-labelledby="card-flourish">
+          <div class="card-image-placeholder" role="img" aria-label="Flourish illustration">🌱</div>
+          <div class="card-body">
+            <span class="card-badge">Quarterly</span>
+            <h3 class="card-title" id="card-flourish">Flourish</h3>
+            <p class="card-desc">Four seasonal boxes packed with everything you need to grow, nurture and enjoy your garden.</p>
+            <ul class="card-list">
+              <li>4 boxes per year</li>
+              <li>Seeds with seed trays</li>
+              <li>Watering can included</li>
+              <li>Handmade cruelty-free soap</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-red" onclick="openModal('flourish')" aria-haspopup="dialog">View Details</button>
+          </div>
+        </article>
+
+        <!-- Cottage -->
+        <article class="box-card" aria-labelledby="card-cottage">
+          <div class="card-image-placeholder" role="img" aria-label="Cottage illustration">🌸</div>
+          <div class="card-body">
+            <span class="card-badge">Monthly</span>
+            <h3 class="card-title" id="card-cottage">Cottage</h3>
+            <p class="card-desc">Bring wild beauty to any space. Monthly deliveries full of wildflower seeds and cottage-garden charm.</p>
+            <ul class="card-list">
+              <li>Monthly box</li>
+              <li>Wild flower seeds</li>
+              <li>Illustrated fact cards</li>
+              <li>Seed markers and twine</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-red" onclick="openModal('cottage')" aria-haspopup="dialog">View Details</button>
+          </div>
+        </article>
+
+        <!-- Custom Boxes -->
+        <article class="box-card" aria-labelledby="card-custom">
+          <div class="card-image-placeholder" role="img" aria-label="Custom box illustration">🎁</div>
+          <div class="card-body">
+            <span class="card-badge">Bespoke</span>
+            <h3 class="card-title" id="card-custom">Custom Boxes</h3>
+            <p class="card-desc">Corporate subscriptions, gifts, and one-of-a-kind collections. Get in touch and we'll design it together.</p>
+            <ul class="card-list">
+              <li>Corporate subscriptions</li>
+              <li>Gift packages</li>
+              <li>Fully customisable</li>
+              <li>Dedicated account manager</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-red" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVICE / ACTIVITIES -->
+  <section id="advice" aria-labelledby="advice-heading">
+    <div class="section-inner">
+      <p class="section-label">Grow With Us</p>
+      <h2 class="section-title" id="advice-heading">Gardening Advice & Activities</h2>
+      <p class="section-intro">Resources, tips and community activities to help every gardener flourish.</p>
+
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="activity-icon" aria-hidden="true">🌳</div>
+          <h3 class="activity-title">Open Gardens</h3>
+          <p class="activity-desc">Visit stunning open gardens across Europe, Asia and New Zealand for inspiration and ideas.</p>
+        </div>
+        <div class="activity-card">
+          <div class="activity-icon" aria-hidden="true">📋</div>
+          <h3 class="activity-title">Monthly Checklist</h3>
+          <p class="activity-desc">Never miss a gardening task. Our month-by-month checklist keeps your garden on track all year.</p>
+        </div>
+        <div class="activity-card">
+          <div class="activity-icon" aria-hidden="true">🌿</div>
+          <h3 class="activity-title">Greenhouse Tips</h3>
+          <p class="activity-desc">Expert guidance on getting the most from your greenhouse — from seedlings to year-round crops.</p>
+        </div>
+        <div class="activity-card">
+          <div class="activity-icon" aria-hidden="true">🔧</div>
+          <h3 class="activity-title">Garden Maintenance</h3>
+          <p class="activity-desc">Practical advice on pruning, soil care, pest control and keeping your garden in great shape.</p>
+        </div>
+        <div class="activity-card">
+          <div class="activity-icon" aria-hidden="true">🌾</div>
+          <h3 class="activity-title">Allotment Jobs</h3>
+          <p class="activity-desc">Seasonal allotment guides covering planting schedules, companion planting and harvest tips.</p>
+        </div>
+        <div class="activity-card">
+          <div class="activity-icon" aria-hidden="true">📷</div>
+          <h3 class="activity-title">Photo Competitions</h3>
+          <p class="activity-desc">Share your garden journey. Enter monthly photo competitions and celebrate your growing achievements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="section-inner">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title" id="contact-heading">We'd Love to Hear From You</h2>
+      <p class="section-intro">Questions about boxes, corporate orders, or general gardening advice — just drop us a message.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Our friendly team is available Monday – Friday, 9am to 5pm (GMT). We aim to reply within 24 hours.</p>
+          <div class="contact-detail"><span>📧</span><span><a href="mailto:hello@gardens.com">hello@gardens.com</a></span></div>
+          <div class="contact-detail"><span>📍</span><span>Europe · Asia · New Zealand</span></div>
+          <div class="contact-detail"><span>🕐</span><span>Mon–Fri, 9am – 5pm GMT</span></div>
+        </div>
+
+        <div>
+          <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+            <div class="form-group">
+              <label for="name">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
+            </div>
+            <div class="form-group">
+              <label for="enquiry">Enquiry Type</label>
+              <select id="enquiry" name="enquiry">
+                <option value="">Select an option…</option>
+                <option>Oddbox – Weekly Veg</option>
+                <option>Flourish – Quarterly Box</option>
+                <option>Cottage – Monthly Box</option>
+                <option>Custom / Corporate Box</option>
+                <option>General Gardening Advice</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" placeholder="Tell us how we can help…" required></textarea>
+            </div>
+            <button type="submit" class="btn-green">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div class="footer-col">
+        <h4>Gardens</h4>
+        <p style="font-size:.85rem;opacity:.8;margin-bottom:14px;">Growing communities across Europe, Asia and New Zealand since 2018.</p>
+        <div class="footer-email-row">
+          <span>📧</span>
+          <a href="mailto:hello@gardens.com">hello@gardens.com</a>
+        </div>
+        <!-- Social Media Icons -->
+        <div class="social-row" aria-label="Social media links">
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Gardens on Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Gardens on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" style="fill:var(--green-mid)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+
+          <!-- Twitter / X -->
+          <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Gardens on X (Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Gardens on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" style="fill:var(--green-mid)"/></svg>
+          </a>
+
+          <!-- Pinterest -->
+          <a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Gardens on Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.27-5.37 1.27-5.37s-.32-.65-.32-1.6c0-1.5.87-2.63 1.95-2.63.92 0 1.37.69 1.37 1.52 0 .93-.59 2.32-.9 3.61-.25 1.08.54 1.96 1.6 1.96 1.92 0 3.4-2.02 3.4-4.94 0-2.58-1.86-4.39-4.51-4.39-3.07 0-4.87 2.3-4.87 4.68 0 .93.36 1.92.8 2.46a.32.32 0 01.07.31c-.08.33-.26 1.08-.3 1.23-.05.2-.17.24-.38.14-1.39-.65-2.26-2.68-2.26-4.32 0-3.51 2.55-6.74 7.36-6.74 3.86 0 6.86 2.75 6.86 6.43 0 3.83-2.41 6.91-5.76 6.91-1.13 0-2.19-.59-2.55-1.28l-.69 2.58c-.25.96-.93 2.17-1.39 2.9.99.27 2.02.42 3.08.42 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#boxes">Our Boxes</a></li>
+          <li><a href="#advice">Gardening Advice</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Boxes links -->
+      <div class="footer-col">
+        <h4>Our Boxes</h4>
+        <ul>
+          <li><a href="#boxes" onclick="openModal('oddbox');return false;">Oddbox</a></li>
+          <li><a href="#boxes" onclick="openModal('flourish');return false;">Flourish</a></li>
+          <li><a href="#boxes" onclick="openModal('cottage');return false;">Cottage</a></li>
+          <li><a href="#contact">Custom Boxes</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Gardens. All rights reserved.</span>
+      <span>Designed for BTEC IT Unit 6 – Website Development</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL
+============================================================ -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Close details">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ---- HAMBURGER MENU ---- */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileNav  = document.getElementById('mobile-nav');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---- MODAL DATA ---- */
+  const modalData = {
+    oddbox: {
+      badge: '🥕 Weekly',
+      title: 'Oddbox',
+      desc: 'The Oddbox is our signature weekly delivery — wonky, surplus vegetables that supermarkets reject, but taste just as good. Each box includes a blog and vegetable seeds so you can grow your own.',
+      items: ['Wonky vegetables rejected by supermarkets', 'Weekly home deliveries', 'Seasonal vegetable seeds', 'Access to the Gardens grower blog', 'Recipe cards and tips']
+    },
+    flourish: {
+      badge: '🌱 Quarterly',
+      title: 'Flourish Box',
+      desc: 'Four times a year we send you a beautiful Flourish Box packed with everything you need to grow and care for a thriving garden, plus some luxurious extras just for you.',
+      items: ['Four boxes delivered per year', 'Seeds with purpose-made seed trays', 'Branded watering can', 'Handmade cruelty-free soap', 'Seasonal growing guide']
+    },
+    cottage: {
+      badge: '🌸 Monthly',
+      title: 'Cottage Box',
+      desc: 'Inspired by English cottage gardens, this monthly box is filled with wildflower seeds, illustrated fact cards and the tools to create something magical — no matter how big or small your space.',
+      items: ['Monthly delivery', 'Wild flower seed collection', 'Illustrated botanical fact cards', 'Seed markers and natural twine', 'Online community access']
+    }
+  };
+
+  /* ---- OPEN MODAL ---- */
+  function openModal(type) {
+    const d = modalData[type];
+    if (!d) return;
+    const html = `
+      <div class="modal-badge"><span class="card-badge">${d.badge}</span></div>
+      <h2 id="modal-title">${d.title}</h2>
+      <p>${d.desc}</p>
+      <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <button class="btn-red" onclick="showToast('Thanks for your interest in ${d.title}! We\\'ll be in touch.');closeModal();" style="width:100%;">
+        Request This Box
+      </button>
+    `;
+    document.getElementById('modal-content').innerHTML = html;
+    document.getElementById('modal-overlay').classList.add('open');
+    document.getElementById('modal-close').focus();
+  }
+
+  /* ---- CLOSE MODAL ---- */
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* ---- TOAST ---- */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3800);
+  }
+
+  /* ---- CONTACT FORM ---- */
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !message) {
+      showToast('⚠️ Please fill in all required fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast('⚠️ Please enter a valid email address.');
+      return;
+    }
+
+    showToast('✅ Message sent! We\'ll reply within 24 hours.');
+    this.reset();
+  });
+
+  /* ---- ACTIVE NAV HIGHLIGHT on scroll ---- */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.main-nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.style.background = '';
+          link.style.color = '';
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.style.background = 'var(--green-pale)';
+            link.style.color = 'var(--green-dark)';
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
